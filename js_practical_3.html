@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    form {
+      background: #ffffff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="submit"],
+    input[type="reset"] {
+      padding: 8px 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+    }
+    input[type="reset"] {
+      background-color: #f44336;
+      color: white;
+    }
+  </style>
+
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+
+      const roll = document.getElementById("roll").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const course = document.getElementById("course").value;
+      const dob = document.getElementById("dob").value;
+
+      if (!/^\d{8}$/.test(roll)) {
+        alert("Roll number must be a 8-digit numeric value.");
+        return false;
+      }
+
+      if (!/^[a-zA-Z\s]+$/.test(name)) {
+        alert("Name must contain only alphabets.");
+        return false;
+      }
+
+      if (address === "") {
+        alert("Address cannot be empty.");
+        return false;
+      }
+
+      if (course === "") {
+        alert("Please select a course.");
+        return false;
+      }
+
+      if (!document.querySelector('input[name="gender"]:checked')) {
+        alert("Please select your gender.");
+        return false;
+      }
+
+      if (!document.querySelector('input[name="hobby"]:checked')) {
+        alert("Please select at least one hobby.");
+        return false;
+      }
+
+      if (dob === "") {
+        alert("Date of Birth cannot be empty.");
+        return false;
+      }
+
+      if (new Date(dob) >= new Date()) {
+        alert("Date of Birth must be in the past.");
+        return false;
+      }
+
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</head>
+
+<body>
+  <form onsubmit="validateForm(event)">
+    <h2>Student Registration Form</h2>
+
+    Roll Number:
+    <input type="text" id="roll">
+
+    Name:
+    <input type="text" id="name">
+
+    Address:
+    <textarea id="address" rows="4" cols="30"></textarea>
+
+    Course:
+    <select id="course">
+      <option value="">--Select--</option>
+      <option>B.Com</option>
+      <option>B.Sc</option>
+      <option>B.A</option>
+    </select>
+
+    Gender:
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    <br><br>
+
+    Hobbies:
+    <input type="checkbox" name="hobby" value="Reading"> Reading
+    <input type="checkbox" name="hobby" value="Sports"> Sports
+    <input type="checkbox" name="hobby" value="Music"> Music
+
+    Date of Birth:
+    <input type="date" id="dob">
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+  </form>
+</body>
+</html>
