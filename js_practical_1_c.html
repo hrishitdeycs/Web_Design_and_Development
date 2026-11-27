@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial of a Number</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Factorial of a Number</h2>
+
+    <script>
+        function findFactorial() {
+            let n = parseInt(document.getElementById("num").value);
+
+            if (isNaN(n) || n < 0 || !Number.isInteger(Number(document.getElementById("num").value))) {
+                alert("Please enter a valid non-negative integer.");
+                return;
+            }
+
+            let factorial = 1;
+
+            for (let i = 1; i <= n; i++) {
+                factorial = factorial * i;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Factorial of " + n + " is: " + factorial;
+        }
+    </script>
+
+    <input type="number" id="num" placeholder="Enter a number"><br>
+
+    <button onclick="findFactorial()">Find Factorial</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
