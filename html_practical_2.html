@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PRACTICAL 2</title>
+    <style>
+        /* Styling the overall page (font and background) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #222222;
+        }
+        h2 {
+            color: #2e8b57;
+        }
+        h3 {
+            color: #8b0000;
+        }
+        a {
+            color: #0000ee;
+        }
+    </style>
+</head>
+<body>
+    <h2>My Favorite Fruits</h2>
+    <ol>
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Orange</li>
+    </ol>
+
+    <h2>Shopping List</h2>
+    <ul>
+        <li>Milk</li>
+        <li>Bread</li>
+        <li>Eggs</li>
+        <li>Butter</li>
+    </ul>
+
+    <!-- Logo Image -->
+    <h2>Website Logo</h2>
+    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Logo" width="150">
+    <hr>
+
+    <!-- Image as Background of Table -->
+    <h2>Table with Background Image</h2>
+    <table style="border:1px solid black; width:300px; height:150px; background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee'); background-size:cover;">
+        <tr>
+            <td>Cell 1</td>
+            <td>Cell 2</td>
+        </tr>
+        <tr>
+            <td>Cell 3</td>
+            <td>Cell 4</td>
+        </tr>
+    </table>
+    <hr>
+
+    <!-- Images in Table Cells -->
+    <h2>Images inside Table Cells</h2>
+    <table style="border:1px solid black; border-collapse:collapse;">
+        <tr>
+            <th>Fruit</th>
+            <th>Image</th>
+        </tr>
+        <tr>
+            <td>Apple</td>
+            <td><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6" width="100"></td>
+        </tr>
+        <tr>
+            <td>Mango</td>
+            <td><img src="https://images.unsplash.com/photo-1553279768-865429fa0078" width="100"></td>
+        </tr>
+    </table>
+    <hr>
+
+    <!-- Clickable Image (Icon) -->
+    <h2>Clickable Image Icon</h2>
+    <a href="https://www.google.com">
+        <img src="https://www.google.com/favicon.ico" alt="Google" width="100">
+    </a>
+
+    <h2>Internal Linking</h2>
+    <!-- Internal link: jumps to a section within the same page using an ID -->
+    <p><a href="#section2">Go to Section 2</a></p>
+    <h3>Section 1</h3>
+    <p>This is the first section of the page.</p>
+
+    <!-- The id is used as a target for internal linking -->
+    <h3 id="section2">Section 2</h3>
+    <p>This is the second section of the page, linked internally using an anchor.</p>
+    <hr>
+
+    <h2>External Linking</h2>
+    <!-- External link: opens another website in a new tab -->
+    <p><a href="https://www.youtube.com" target="_blank">Visit YouTube</a></p>
+</body>
+</html>
