@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiplication Table</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Multiplication Table</h2>
+
+    <script>
+        function multiplicationTable() {
+            let n = parseInt(document.getElementById("num").value);
+
+            if (isNaN(n) || !Number.isInteger(Number(document.getElementById("num").value))) {
+                alert("Please enter a valid number.");
+                return;
+            }
+
+            let table = "";
+
+            for (let i = 1; i <= 10; i++) {
+                table = table + n + " x " + i + " = " + (n * i) + "<br>";
+            }
+
+            document.getElementById("result").innerHTML = table;
+        }
+    </script>
+
+    <input type="number" id="num" placeholder="Enter a number"><br>
+
+    <button onclick="multiplicationTable()">Show Table</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
