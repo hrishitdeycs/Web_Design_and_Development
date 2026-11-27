@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factors of a Number</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Factors of a Number</h2>
+
+    <script>
+        function findFactors() {
+            let n = parseInt(document.getElementById("num").value);
+            let factors = "";
+
+            if (isNaN(n) || n <= 0) {
+                alert("Please enter a positive number.");
+                return;
+            }
+
+            for (let i = 1; i <= n; i++) {
+                if (n % i == 0) {
+                    factors += i + " ";
+                }
+            }
+
+            document.getElementById("result").innerHTML =
+                "Factors are: " + factors;
+        }
+    </script>
+
+    <input type="number" id="num" placeholder="Enter a number">
+
+    <button onclick="findFactors()">Find Factors</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
